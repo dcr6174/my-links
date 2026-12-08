@@ -33,7 +33,8 @@ Use the website buttons to connect with me on:
 ## Files
 
 * `index.html` — Website structure and design
-* `favicon.svg` — Custom browser-tab and profile icon
+* `avatar.webp`, `favicon.png`, `apple-touch-icon.png` — Profile image and icons (was a 0.9 MB SVG)
+* Projects section linking to live demos and repositories
 
 ---
 

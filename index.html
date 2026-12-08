@@ -6,7 +6,11 @@
   <meta name="theme-color" content="#08100f">
   <meta name="description" content="Chandrashekhar Reddy — AI enthusiast exploring intelligent tools, automation, and emerging technology.">
   <title>Chandrashekhar Reddy</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Chandrashekhar Reddy">
+  <meta property="og:description" content="AI enthusiast and builder: privacy-first browser tools, local RAG, and more.">
+  <meta property="og:image" content="https://dcr6174.github.io/my-links/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,9 +38,9 @@
     }
 
     body {
-      height: 100%;
+      min-height: 100%;
       margin: 0;
-      overflow: hidden;
+      overflow-x: hidden;
       color: var(--ink);
       background:
         radial-gradient(circle at 22% 12%, rgba(96, 231, 197, 0.12), transparent 30rem),
@@ -48,7 +52,7 @@
 
     .page-shell {
       position: relative;
-      height: 100svh;
+      min-height: 100svh;
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -393,15 +397,12 @@
     }
 
     .page-note {
-      position: absolute;
-      bottom: max(5px, env(safe-area-inset-bottom));
-      left: 50%;
-      margin: 0;
+      margin: 0 0 max(16px, env(safe-area-inset-bottom));
+      text-align: center;
       color: rgba(188, 210, 204, 0.35);
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: 0.08em;
-      transform: translateX(-50%);
       white-space: nowrap;
     }
 
@@ -413,6 +414,65 @@
 
     @keyframes orbit-spin {
       to { transform: rotate(360deg); }
+    }
+
+
+    .projects {
+      position: relative;
+      width: min(100% - 40px, 820px);
+      margin: 0 auto clamp(40px, 8vh, 72px);
+    }
+    .projects h2 {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .project-grid a {
+      display: block;
+      height: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--tile-edge);
+      border-radius: 17px;
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--tile);
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .project-grid a:hover,
+    .project-grid a:focus-visible {
+      border-color: var(--card-edge);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .project-grid strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .project-grid span {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .project-grid em {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--mint);
+      font: 500 10px/1 var(--mono);
+      font-style: normal;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     @media (max-width: 720px) {
@@ -607,7 +667,7 @@
         <div class="avatar-stage">
           <div class="orbit orbit-one" aria-hidden="true"><span></span></div>
           <div class="orbit orbit-two" aria-hidden="true"><span></span></div>
-          <div class="avatar"><img src="favicon.svg" alt="Chandrashekhar Reddy silhouette"></div>
+          <div class="avatar"><img src="avatar.webp" width="160" height="160" alt="Chandrashekhar Reddy silhouette"></div>
         </div>
 
         <div class="eyebrow">
@@ -666,7 +726,21 @@
       </footer>
     </section>
 
-    <p class="page-note">Built with curiosity <span>✦</span></p>
   </main>
+  <section class="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Things I've built</h2>
+    <ul class="project-grid">
+        <li><a href="https://pdf-studio.in" target="_blank" rel="noopener noreferrer"><strong>PDF Studio</strong><span>Private PDF toolkit that runs in the browser: merge, split, compress, sign and more.</span><br><em>Live</em></a></li>
+        <li><a href="https://dcr6174.github.io/solar-atlas/" target="_blank" rel="noopener noreferrer"><strong>Solar Atlas</strong><span>Interactive 3D solar system with a time explorer from AD 1000 to 3000.</span><br><em>Live</em></a></li>
+        <li><a href="https://dcr6174.github.io/clearcut/" target="_blank" rel="noopener noreferrer"><strong>Clearcut</strong><span>AI background remover that runs on your device. No uploads.</span><br><em>Live</em></a></li>
+        <li><a href="https://dcr6174.github.io/cuttings/" target="_blank" rel="noopener noreferrer"><strong>Cuttings</strong><span>Saved searches that catch up on their own, with visible matching rules.</span><br><em>Live</em></a></li>
+        <li><a href="https://github.com/dcr6174/rag-qa-engine" target="_blank" rel="noopener noreferrer"><strong>RAG QA Engine</strong><span>Local, evaluation-first RAG with hybrid retrieval, citations and abstention.</span><br><em>Python</em></a></li>
+        <li><a href="https://github.com/dcr6174/cv-rag-tailor" target="_blank" rel="noopener noreferrer"><strong>CV RAG Tailor</strong><span>Tailors a CV to a job description using only evidence from the original.</span><br><em>Python</em></a></li>
+        <li><a href="https://github.com/dcr6174/prism" target="_blank" rel="noopener noreferrer"><strong>PRISM</strong><span>160 small browser tools in one local-first Chrome extension.</span><br><em>Extension</em></a></li>
+        <li><a href="https://github.com/dcr6174/PacePilot" target="_blank" rel="noopener noreferrer"><strong>PacePilot</strong><span>Video speed, A–B loops, Smart Silence and frame stepping for any site.</span><br><em>Extension</em></a></li>
+        <li><a href="https://github.com/dcr6174/tv-refresh" target="_blank" rel="noopener noreferrer"><strong>TV Refresh</strong><span>A calm, remote-friendly Android TV home screen and cleanup guides.</span><br><em>Android</em></a></li>
+    </ul>
+  </section>
+  <p class="page-note">Built with curiosity <span>✦</span></p>
 </body>
 </html>
