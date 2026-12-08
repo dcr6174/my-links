@@ -24,17 +24,22 @@ Use the website buttons to connect with me on:
 
 ## Website Features
 
-* Responsive design for mobile and desktop
-* Custom circular favicon
-* Direct links hidden from the visual layout
-* Official platform icons
-* Clean dark-themed interface
+* Single static `index.html`, no build step
+* Profile card with links to LinkedIn, GitHub, X and email
+* "Things I've built" grouped into Live apps, AI & RAG, Private browser tools, and Extensions & devices, with clear tags (Live, New, Python, Extension, Android)
+* Responsive layout tested at 360px, phone, tablet and desktop widths
+* Dark green theme by default, with a light variant that follows your system setting
+* Keyboard friendly with visible focus, and respects reduced-motion settings
+
+![Desktop view](docs/desktop-dark.png)
+
+<img src="docs/mobile-dark.png" alt="Mobile view" width="300">
 
 ## Files
 
-* `index.html` — Website structure and design
-* `avatar.webp`, `favicon.png`, `apple-touch-icon.png` — Profile image and icons (was a 0.9 MB SVG)
-* Projects section linking to live demos and repositories
+* `index.html`: the whole page, including its styles
+* `avatar.webp`, `favicon.png`, `apple-touch-icon.png`: profile image and icons
+* `docs/`: screenshots of the page
 
 ---
 

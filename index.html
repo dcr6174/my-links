@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08100f">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#08100f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f7f4" media="(prefers-color-scheme: light)">
   <meta name="description" content="Chandrashekhar Reddy — AI enthusiast exploring intelligent tools, automation, and emerging technology.">
   <title>Chandrashekhar Reddy</title>
   <link rel="icon" type="image/png" href="favicon.png">
@@ -13,734 +15,515 @@
   <meta property="og:image" content="https://dcr6174.github.io/my-links/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* Calm dark-green identity: one family (Geist), neutral green-tinted
+       surfaces, one lime accent, soft shadows. Light variant follows the
+       system setting. */
     :root {
-      --ink: #f2f8f5;
-      --muted: #9caeaa;
-      --faint: #60726f;
-      --night: #08100f;
-      --card: rgba(15, 27, 25, 0.86);
-      --card-edge: rgba(197, 255, 220, 0.13);
-      --tile: rgba(255, 255, 255, 0.045);
-      --tile-edge: rgba(255, 255, 255, 0.075);
-      --lime: #b8f985;
-      --mint: #60e7c5;
-      --sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      color-scheme: dark;
+      --bg: #08100f;
+      --surface: #0f1a18;
+      --surface-2: #142220;
+      --ink: #eef6f2;
+      --ink-2: #b9c8c3;
+      --muted: #8a9c97;
+      --line: rgba(214, 245, 230, 0.08);
+      --line-strong: rgba(214, 245, 230, 0.16);
+      --accent: #b8f985;
+      --accent-text: #b8f985;
+      --accent-soft: rgba(184, 249, 133, 0.1);
+      --accent-line: rgba(184, 249, 133, 0.32);
+      --glow: rgba(96, 231, 197, 0.10);
+      --t-live-bg: rgba(184, 249, 133, 0.12);   --t-live: #c6fb9c;
+      --t-new-bg: rgba(250, 204, 120, 0.12);    --t-new: #f6cf86;
+      --t-python-bg: rgba(96, 231, 197, 0.12);  --t-python: #7fe9cf;
+      --t-ext-bg: rgba(150, 190, 255, 0.12);    --t-ext: #a9c7ff;
+      --t-android-bg: rgba(214, 245, 230, 0.08); --t-android: #c5d4cf;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+      --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 20px 40px -16px rgba(0, 0, 0, 0.7);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #f3f7f4;
+        --surface: #ffffff;
+        --surface-2: #eef4f0;
+        --ink: #0d1a17;
+        --ink-2: #33443f;
+        --muted: #5a6b66;
+        --line: rgba(13, 40, 32, 0.08);
+        --line-strong: rgba(13, 40, 32, 0.15);
+        --accent: #b8f985;
+        --accent-text: #2f6a12;
+        --accent-soft: rgba(80, 160, 40, 0.1);
+        --accent-line: rgba(47, 106, 18, 0.3);
+        --glow: rgba(96, 231, 197, 0.16);
+        --t-live-bg: rgba(80, 160, 40, 0.12);    --t-live: #2f6a12;
+        --t-new-bg: rgba(200, 130, 20, 0.12);    --t-new: #8a5300;
+        --t-python-bg: rgba(20, 150, 120, 0.12); --t-python: #0b6b55;
+        --t-ext-bg: rgba(40, 90, 200, 0.1);      --t-ext: #2a55b0;
+        --t-android-bg: rgba(13, 40, 32, 0.07);  --t-android: #3c4c47;
+        --shadow: 0 1px 2px rgba(13, 40, 32, 0.05), 0 10px 28px -14px rgba(13, 40, 32, 0.18);
+        --shadow-hover: 0 2px 4px rgba(13, 40, 32, 0.06), 0 18px 36px -16px rgba(13, 40, 32, 0.26);
+      }
     }
 
     * { box-sizing: border-box; }
-
-    html {
-      height: 100%;
-      background: var(--night);
-    }
-
+    html { background: var(--bg); scroll-behavior: smooth; }
     body {
-      min-height: 100%;
       margin: 0;
-      overflow-x: hidden;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 22% 12%, rgba(96, 231, 197, 0.12), transparent 30rem),
-        radial-gradient(circle at 86% 82%, rgba(184, 249, 133, 0.09), transparent 28rem),
-        linear-gradient(145deg, #091310 0%, #07100f 52%, #0a1215 100%);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .page-shell {
-      position: relative;
       min-height: 100svh;
+      color: var(--ink);
+      background: radial-gradient(60rem 32rem at 50% -8rem, var(--glow), transparent 70%) no-repeat, var(--bg);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
+    .skip-link {
+      position: fixed; left: 16px; top: 12px; z-index: 10;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      background: var(--accent); color: #0b1a0c; font-weight: 600; text-decoration: none;
+      opacity: 0; pointer-events: none; transform: translateY(-8px);
+      transition: opacity 150ms, transform 150ms;
+    }
+    .skip-link:focus { opacity: 1; pointer-events: auto; transform: none; }
+
+    .page {
+      width: min(100% - 40px, 1120px);
+      margin: 0 auto;
+      padding: clamp(32px, 7vh, 72px) 0 max(40px, env(safe-area-inset-bottom));
+    }
+
+    /* ---------- profile ---------- */
+    .profile {
       display: grid;
-      place-items: center;
-      overflow: hidden;
-      padding: clamp(12px, 2.4vh, 24px) 20px;
-      isolation: isolate;
-    }
-
-    .dot-grid {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      opacity: 0.16;
-      background-image: radial-gradient(rgba(184, 249, 133, 0.38) 0.75px, transparent 0.75px);
-      background-size: 27px 27px;
-      mask-image: linear-gradient(to bottom, black, transparent 70%);
-    }
-
-    .ambient {
-      position: fixed;
-      z-index: -2;
-      width: 380px;
-      height: 380px;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.12;
-      pointer-events: none;
-    }
-
-    .ambient-one {
-      top: -170px;
-      right: -120px;
-      background: var(--mint);
-    }
-
-    .ambient-two {
-      bottom: -190px;
-      left: -110px;
-      background: var(--lime);
-    }
-
-    .profile-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-      grid-template-areas:
-        "header divider links"
-        "topics divider links"
-        "footer footer footer";
-      column-gap: 34px;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 20px 28px;
       align-items: center;
-      width: min(100%, 820px);
-      overflow: hidden;
-      padding: 30px 34px 18px;
-      border: 1px solid var(--card-edge);
-      border-radius: 32px;
-      background:
-        linear-gradient(160deg, rgba(255, 255, 255, 0.035), transparent 35%),
-        var(--card);
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.055) inset,
-        0 35px 90px -35px rgba(0, 0, 0, 0.88),
-        0 16px 30px -20px rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(24px);
-      animation: card-in 700ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      animation: rise 400ms var(--ease) both;
     }
-
-    .card-accent {
-      position: absolute;
-      top: 0;
-      left: 13%;
-      width: 74%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--mint), var(--lime), transparent);
-      box-shadow: 0 0 24px rgba(96, 231, 197, 0.7);
-    }
-
-    .profile-header {
-      grid-area: header;
-      text-align: center;
-    }
-
-    .avatar-stage {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 16px;
-    }
-
     .avatar {
-      position: relative;
-      z-index: 2;
-      overflow: hidden;
-      width: 68px;
-      height: 68px;
-      border: 1px solid rgba(184, 249, 133, 0.34);
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
-      background: #050707;
-      box-shadow:
-        0 0 0 8px rgba(184, 249, 133, 0.035),
-        0 18px 40px -16px rgba(96, 231, 197, 0.45),
-        0 1px 0 rgba(255, 255, 255, 0.14) inset;
+      padding: 4px;
+      background: linear-gradient(140deg, var(--accent-line), transparent 60%);
     }
-
     .avatar img {
       display: block;
       width: 100%;
       height: 100%;
+      border-radius: 50%;
       object-fit: cover;
+      background: #050707;
+      border: 1px solid var(--line-strong);
     }
-
-    .orbit {
-      position: absolute;
-      border: 1px solid rgba(132, 210, 185, 0.18);
-      border-radius: 50%;
-      animation: orbit-spin 14s linear infinite;
-    }
-
-    .orbit-one { inset: 5px; }
-
-    .orbit-two {
-      inset: 15px;
-      animation-direction: reverse;
-      animation-duration: 9s;
-    }
-
-    .orbit span {
-      position: absolute;
-      top: 50%;
-      right: -3px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 12px var(--lime);
-    }
-
-    .orbit-two span {
-      top: 4px;
-      right: 20px;
-      width: 5px;
-      height: 5px;
-      background: var(--mint);
-      box-shadow: 0 0 10px var(--mint);
-    }
-
-    .eyebrow {
+    .status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin: 0 0 8px;
       color: var(--muted);
-      font-family: var(--mono);
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
     }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 0 4px rgba(184, 249, 133, 0.08), 0 0 10px rgba(184, 249, 133, 0.8);
+      background: var(--accent-text);
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
-
     h1 {
       margin: 0;
-      color: var(--ink);
-      font-size: clamp(31px, 8vw, 38px);
+      font-size: clamp(30px, 4.6vw, 42px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    h1 span { color: var(--accent-text); }
+    .role { margin: 8px 0 0; color: var(--ink-2); font-size: 16px; font-weight: 500; }
+    .bio { margin: 6px 0 0; max-width: 60ch; color: var(--muted); font-size: 15px; }
+    .topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .topics li {
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 13px;
       font-weight: 500;
-      line-height: 1.05;
-      letter-spacing: -0.055em;
     }
-
-    h1 span { color: var(--lime); }
-
-    .role {
-      margin: 10px 0 0;
-      color: #c1d2cd;
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.035em;
+    .links {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
     }
-
-    .bio {
-      max-width: 330px;
-      margin: 12px auto 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      text-align: left;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease), transform 180ms var(--ease);
     }
+    .link span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link .ico { color: var(--muted); transition: color 180ms, transform 180ms var(--ease); }
+    .link:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+    .link:hover .ico { color: var(--accent-text); transform: translate(1px, -1px); }
+    .link:active { transform: translateY(1px); }
+    .brand-icon { width: 18px; height: 18px; flex: none; }
+    .brand-icon path { fill: var(--accent-text); }
+    .ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    .topic-list {
-      grid-area: topics;
+    /* ---------- projects ---------- */
+    .projects { margin-top: clamp(48px, 9vh, 88px); }
+    .projects-head {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 16px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 8px;
     }
-
-    .topic-list span {
-      padding: 7px 10px;
-      border: 1px solid rgba(184, 249, 133, 0.11);
+    .projects-head h2 { margin: 0; font-size: clamp(24px, 3.2vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+    .projects-head p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+    .group-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .group-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      color: #aebeba;
-      background: rgba(184, 249, 133, 0.035);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .divider {
-      grid-area: divider;
-      position: relative;
-      width: 1px;
-      height: 86%;
-      margin: 0;
-      background: linear-gradient(transparent, rgba(255, 255, 255, 0.11), transparent);
-    }
-
-    .divider span {
-      position: absolute;
-      top: 50%;
-      left: -2px;
-      width: 5px;
-      height: 5px;
-      border: 1px solid rgba(184, 249, 133, 0.4);
-      background: var(--card);
-      transform: translateY(-50%) rotate(45deg);
-    }
-
-    .links {
-      grid-area: links;
-      display: grid;
-      gap: 9px;
-    }
-
-    .link-row {
-      display: grid;
-      grid-template-columns: 42px 1fr auto;
-      align-items: center;
-      gap: 13px;
-      min-height: 58px;
-      padding: 10px 13px 10px 10px;
-      border: 1px solid var(--tile-edge);
-      border-radius: 17px;
-      color: var(--ink);
-      text-decoration: none;
-      background: var(--tile);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset;
-      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-    }
-
-    .link-row:hover {
-      border-color: rgba(184, 249, 133, 0.28);
-      background: rgba(184, 249, 133, 0.065);
-      transform: translateY(-2px);
-    }
-
-    .link-row:focus-visible {
-      outline: 2px solid var(--lime);
-      outline-offset: 3px;
-    }
-
-    .link-mark {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(184, 249, 133, 0.11);
-      border-radius: 13px;
-      color: var(--lime);
-      background: rgba(184, 249, 133, 0.055);
-    }
-
-    .brand-icon {
-      width: 19px;
-      height: 19px;
-    }
-
-    .brand-icon path {
-      fill: var(--lime);
-    }
-
-    .link-copy {
-      display: flex;
-      align-items: center;
-    }
-
-    .link-copy strong {
+      color: var(--ink-2);
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: border-color 180ms, color 180ms;
     }
+    .group-nav a:hover { border-color: var(--accent-line); color: var(--ink); }
+    .group-nav span { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    .link-arrow {
-      display: grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border: 1px solid rgba(184, 249, 133, 0.1);
-      border-radius: 50%;
-      color: #879994;
-      background: rgba(255, 255, 255, 0.025);
-      font-size: 13px;
-      transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
-    }
+    .group { margin-top: 36px; scroll-margin-top: 24px; }
+    .group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .group-head h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+    .group-head p { margin: 0; color: var(--muted); font-size: 14px; }
 
-    .link-row:hover .link-arrow {
-      color: var(--lime);
-      border-color: rgba(184, 249, 133, 0.24);
-      transform: translate(1px, -1px);
-    }
-
-    footer {
-      grid-area: footer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    footer p {
-      flex: none;
-      margin: 0;
-      color: #62736f;
-      font-family: var(--mono);
-      font-size: 8px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .footer-line {
-      width: 100%;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.055);
-    }
-
-    .page-note {
-      margin: 0 0 max(16px, env(safe-area-inset-bottom));
-      text-align: center;
-      color: rgba(188, 210, 204, 0.35);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-    }
-
-    .page-note span { color: rgba(184, 249, 133, 0.55); }
-
-    @keyframes card-in {
-      from { opacity: 0; transform: translateY(18px) scale(0.985); }
-    }
-
-    @keyframes orbit-spin {
-      to { transform: rotate(360deg); }
-    }
-
-
-    .projects {
-      position: relative;
-      width: min(100% - 40px, 820px);
-      margin: 0 auto clamp(40px, 8vh, 72px);
-    }
-    .projects h2 {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font: 500 11px/1 var(--mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
-    .project-grid a {
-      display: block;
-      height: 100%;
-      padding: 14px 16px;
-      border: 1px solid var(--tile-edge);
-      border-radius: 17px;
-      color: var(--ink);
+    .project-grid li { display: flex; }
+    .project {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      min-height: 104px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
       text-decoration: none;
-      background: var(--tile);
-      transition: border-color 160ms ease, transform 160ms ease;
+      transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease), transform 200ms var(--ease);
     }
-    .project-grid a:hover,
-    .project-grid a:focus-visible {
-      border-color: var(--card-edge);
-      transform: translateY(-1px);
-      outline: none;
-    }
-    .project-grid strong {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .project-grid span {
+    .project:hover { border-color: var(--line-strong); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .project:active { transform: translateY(0); }
+    .project-top { display: flex; align-items: center; gap: 10px; padding-right: 22px; }
+    .project strong { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+    .project-desc { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+    .project .ico {
+      position: absolute;
+      top: 18px;
+      right: 16px;
       color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.45;
+      opacity: 0.5;
+      transition: opacity 200ms, color 200ms, transform 200ms var(--ease);
     }
-    .project-grid em {
-      display: inline-block;
-      margin-top: 8px;
-      color: var(--mint);
-      font: 500 10px/1 var(--mono);
-      font-style: normal;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .project:hover .ico { opacity: 1; color: var(--accent-text); transform: translate(1px, -1px); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
     }
+    .tag-live { background: var(--t-live-bg); color: var(--t-live); }
+    .tag-new { background: var(--t-new-bg); color: var(--t-new); }
+    .tag-python { background: var(--t-python-bg); color: var(--t-python); }
+    .tag-extension { background: var(--t-ext-bg); color: var(--t-ext); }
+    .tag-android { background: var(--t-android-bg); color: var(--t-android); }
 
-    @media (max-width: 720px) {
-      .page-shell {
-        padding: 8px 10px;
-      }
-
-      .profile-card {
-        display: block;
-        width: min(100%, 430px);
-        padding: 16px 18px 12px;
-        border-radius: 24px;
-      }
-
-      .avatar-stage {
-        width: 74px;
-        height: 74px;
-        margin-bottom: 8px;
-      }
-
-      .avatar {
-        width: 54px;
-        height: 54px;
-        box-shadow:
-          0 0 0 5px rgba(184, 249, 133, 0.035),
-          0 12px 28px -14px rgba(96, 231, 197, 0.45),
-          0 1px 0 rgba(255, 255, 255, 0.14) inset;
-      }
-
-      .orbit-one { inset: 3px; }
-      .orbit-two { inset: 11px; }
-
-      .eyebrow {
-        gap: 6px;
-        margin-bottom: 6px;
-        font-size: 8px;
-      }
-
-      h1 {
-        font-size: clamp(24px, 7.8vw, 30px);
-        line-height: 1;
-      }
-
-      .role {
-        margin-top: 7px;
-        font-size: 10px;
-      }
-
-      .bio {
-        max-width: 350px;
-        margin-top: 7px;
-        font-size: 11px;
-        line-height: 1.4;
-      }
-
-      .topic-list {
-        gap: 5px;
-        margin-top: 9px;
-      }
-
-      .topic-list span {
-        padding: 4px 7px;
-        font-size: 7.5px;
-      }
-
-      .divider {
-        width: auto;
-        height: 1px;
-        margin: 10px 0 8px;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.11), transparent);
-      }
-
-      .divider span {
-        top: -2px;
-        left: 50%;
-        transform: translateX(-50%) rotate(45deg);
-      }
-
-      .links { gap: 6px; }
-
-      .link-row {
-        grid-template-columns: 32px 1fr auto;
-        gap: 9px;
-        min-height: 43px;
-        padding: 5px 9px 5px 6px;
-        border-radius: 13px;
-      }
-
-      .link-mark {
-        width: 32px;
-        height: 32px;
-        border-radius: 10px;
-      }
-
-      .brand-icon {
-        width: 15px;
-        height: 15px;
-      }
-
-      .link-copy strong { font-size: 11px; }
-
-      .link-arrow {
-        width: 23px;
-        height: 23px;
-        font-size: 11px;
-      }
-
-      footer {
-        gap: 7px;
-        margin-top: 9px;
-      }
-
-      footer p { font-size: 6.5px; }
-      .page-note { display: none; }
+    .page-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    @media (max-height: 620px) and (max-width: 720px) {
-      .profile-card {
-        padding-top: 10px;
-        padding-bottom: 8px;
-      }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
-      .avatar-stage {
-        width: 62px;
-        height: 62px;
-        margin-bottom: 5px;
-      }
-
-      .avatar {
-        width: 46px;
-        height: 46px;
-      }
-
-      .bio { font-size: 10px; }
-
-      .topic-list { margin-top: 6px; }
-
-      .divider { margin: 7px 0 6px; }
-
-      .links { gap: 4px; }
-
-      .link-row { min-height: 39px; }
-
-      footer { margin-top: 6px; }
+    @media (max-width: 1080px) {
+      .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-
-    @media (min-width: 560px) and (max-height: 520px) {
-      .profile-card {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-        grid-template-areas:
-          "header divider links"
-          "topics divider links"
-          "footer footer footer";
-        column-gap: 22px;
-        width: min(100%, 760px);
-        padding: 14px 24px 10px;
-      }
-
-      .divider {
-        width: 1px;
-        height: 84%;
-        margin: 0;
-        background: linear-gradient(transparent, rgba(255, 255, 255, 0.11), transparent);
-      }
-
-      .divider span {
-        top: 50%;
-        left: -2px;
-        transform: translateY(-50%) rotate(45deg);
-      }
+    @media (max-width: 900px) {
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
+    @media (max-width: 600px) {
+      .page { width: min(100% - 28px, 1120px); padding-top: 16px; }
+      .profile { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 24px 18px 18px; gap: 14px; border-radius: 18px; }
+      .avatar { width: 88px; height: 88px; }
+      .topics { justify-content: center; }
+      .bio { font-size: 15px; }
+      .links { width: 100%; padding-top: 16px; gap: 8px; }
+      .link { padding: 0 12px; }
+      .projects { margin-top: 40px; }
+      .group-nav { width: 100%; }
+      .group { margin-top: 28px; }
+      .group-head { flex-direction: column; }
+      .project-grid { grid-template-columns: 1fr; gap: 8px; }
+      .project { min-height: 0; padding: 14px 16px; }
+      .project .ico { top: 16px; }
+    }
+    @media (max-width: 360px) {
+      .link { font-size: 14px; gap: 8px; padding: 0 10px; }
+    }
+    @media (hover: none) {
+      .project:hover { transform: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
-  <main class="page-shell">
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
-    <div class="dot-grid" aria-hidden="true"></div>
-
-    <section class="profile-card" aria-labelledby="profile-name">
-      <div class="card-accent" aria-hidden="true"></div>
-
-      <header class="profile-header">
-        <div class="avatar-stage">
-          <div class="orbit orbit-one" aria-hidden="true"><span></span></div>
-          <div class="orbit orbit-two" aria-hidden="true"><span></span></div>
-          <div class="avatar"><img src="avatar.webp" width="160" height="160" alt="Chandrashekhar Reddy silhouette"></div>
-        </div>
-
-        <div class="eyebrow">
-          <span class="status-dot" aria-hidden="true"></span>
-          Exploring what's next
-        </div>
-
+  <a class="skip-link" href="#projects">Skip to projects</a>
+  <main class="page">
+    <section class="profile" aria-labelledby="profile-name">
+      <div class="avatar"><img src="avatar.webp" width="160" height="160" alt="Chandrashekhar Reddy silhouette"></div>
+      <div class="profile-copy">
+        <p class="status">Exploring what's next</p>
         <h1 id="profile-name">Chandrashekhar <span>Reddy</span></h1>
-        <p class="role">AI Enthusiast · Curious Builder</p>
+        <p class="role">AI enthusiast · Curious builder</p>
         <p class="bio">Exploring intelligent tools, emerging technology, and better ways to turn ideas into impact.</p>
-      </header>
-
-      <div class="topic-list" aria-label="Areas of interest">
-        <span>Generative AI</span>
-        <span>Automation</span>
-        <span>Future Tech</span>
+        <ul class="topics" aria-label="Areas of interest">
+          <li>Generative AI</li>
+          <li>Automation</li>
+          <li>Future tech</li>
+        </ul>
       </div>
-
-      <div class="divider" aria-hidden="true"><span></span></div>
-
       <nav class="links" aria-label="Connect with Chandrashekhar Reddy">
-        <a class="link-row" href="https://www.linkedin.com/in/dcr6174" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile in a new tab">
-          <span class="link-mark" aria-hidden="true">
-            <svg class="brand-icon" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>
-          </span>
-          <span class="link-copy"><strong>LinkedIn</strong></span>
-          <span class="link-arrow" aria-hidden="true">↗</span>
+        <a class="link" href="https://www.linkedin.com/in/dcr6174" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile in a new tab">
+          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>
+          <span>LinkedIn</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
-        <a class="link-row" href="https://github.com/dcr6174" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile in a new tab">
-          <span class="link-mark" aria-hidden="true">
-            <svg class="brand-icon" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.06 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"></path></svg>
-          </span>
-          <span class="link-copy"><strong>GitHub</strong></span>
-          <span class="link-arrow" aria-hidden="true">↗</span>
+        <a class="link" href="https://github.com/dcr6174" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile in a new tab">
+          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.11-3.06 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"></path></svg>
+          <span>GitHub</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
-        <a class="link-row" href="https://x.com/dcr6174" target="_blank" rel="noopener noreferrer" aria-label="Open X ( Twitter ) profile in a new tab">
-          <span class="link-mark" aria-hidden="true">
-            <svg class="brand-icon" viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"></path></svg>
-          </span>
-          <span class="link-copy"><strong>X ( Twitter )</strong></span>
-          <span class="link-arrow" aria-hidden="true">↗</span>
+        <a class="link" href="https://x.com/dcr6174" target="_blank" rel="noopener noreferrer" aria-label="Open X (Twitter) profile in a new tab">
+          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"></path></svg>
+          <span>X (Twitter)</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
-        <a class="link-row" href="mailto:dcr6174@gmail.com" aria-label="Send email to dcr6174@gmail.com">
-          <span class="link-mark" aria-hidden="true">
-            <svg class="brand-icon" viewBox="0 0 24 24"><path d="M24 5.46v13.91c0 .9-.73 1.63-1.64 1.63h-3.82v-9.27L12 16.64l-6.55-4.91V21H1.64C.73 21 0 20.27 0 19.37V5.46c0-2.03 2.31-3.18 3.93-1.97l1.52 1.15L12 9.55l6.54-4.91 1.53-1.15C21.69 2.28 24 3.43 24 5.46z"></path></svg>
-          </span>
-          <span class="link-copy"><strong>Email</strong></span>
-          <span class="link-arrow" aria-hidden="true">→</span>
+        <a class="link" href="mailto:dcr6174@gmail.com" aria-label="Send email to dcr6174@gmail.com">
+          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.46v13.91c0 .9-.73 1.63-1.64 1.63h-3.82v-9.27L12 16.64l-6.55-4.91V21H1.64C.73 21 0 20.27 0 19.37V5.46c0-2.03 2.31-3.18 3.93-1.97l1.52 1.15L12 9.55l6.54-4.91 1.53-1.15C21.69 2.28 24 3.43 24 5.46z"></path></svg>
+          <span>Email</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </nav>
-
-      <footer>
-        <span class="footer-line" aria-hidden="true"></span>
-        <p>Learning, experimenting, evolving.</p>
-        <span class="footer-line" aria-hidden="true"></span>
-      </footer>
     </section>
 
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="projects-head">
+        <div>
+          <h2 id="projects-title">Things I've built</h2>
+          <p>18 projects, grouped by what they do.</p>
+        </div>
+        <nav class="group-nav" aria-label="Project groups">
+        <a href="#live">Live apps <span>4</span></a>
+        <a href="#ai">AI &amp; RAG <span>7</span></a>
+        <a href="#private">Private browser tools <span>4</span></a>
+        <a href="#devices">Extensions &amp; devices <span>3</span></a>
+        </nav>
+      </div>
+
+      <section class="group" id="live" aria-labelledby="live-title">
+        <div class="group-head">
+          <h3 id="live-title">Live apps</h3>
+          <p>Open in your browser, nothing to install.</p>
+        </div>
+        <ul class="project-grid">
+          <li><a class="project" href="https://pdf-studio.in" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>PDF Studio</strong><span class="tag tag-live">Live</span></span>
+            <span class="project-desc">Private PDF toolkit in the browser: merge, split, compress, sign.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://dcr6174.github.io/solar-atlas/" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Solar Atlas</strong><span class="tag tag-live">Live</span></span>
+            <span class="project-desc">Interactive 3D solar system, from AD 1000 to 3000.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://dcr6174.github.io/clearcut/" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Clearcut</strong><span class="tag tag-live">Live</span></span>
+            <span class="project-desc">AI background remover that runs on your device. No uploads.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://dcr6174.github.io/cuttings/" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Cuttings</strong><span class="tag tag-live">Live</span></span>
+            <span class="project-desc">Saved searches that catch up on their own, with visible rules.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="group" id="ai" aria-labelledby="ai-title">
+        <div class="group-head">
+          <h3 id="ai-title">AI &amp; RAG</h3>
+          <p>Retrieval, agents and gateways, built to be checked.</p>
+        </div>
+        <ul class="project-grid">
+          <li><a class="project" href="https://github.com/dcr6174/pdf-chat" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>PDF Chat</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">Ask a PDF a question and get answers with page citations.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/local-meeting-notes" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Local Meeting Notes</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">Transcript, summary and action items without uploading audio.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/agent-eval-kit" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>agent-eval-kit</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">Offline harness for testing tool-using AI agents.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/studio-mcp" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>studio-mcp</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">MCP server with local PDF tools and page-cited search.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/nexus-harness" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Nexus</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">Model-independent AI gateway written in Rust.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/rag-qa-engine" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>RAG QA Engine</strong><span class="tag tag-python">Python</span></span>
+            <span class="project-desc">Local, evaluation-first RAG with citations and abstention.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/cv-rag-tailor" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>CV RAG Tailor</strong><span class="tag tag-python">Python</span></span>
+            <span class="project-desc">Tailors a CV to a job using only evidence from the original.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="group" id="private" aria-labelledby="private-title">
+        <div class="group-head">
+          <h3 id="private-title">Private browser tools</h3>
+          <p>Your files stay on your device. No server, no account.</p>
+        </div>
+        <ul class="project-grid">
+          <li><a class="project" href="https://github.com/dcr6174/veil" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Veil</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">Mask personal data before pasting text into AI.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/photo-scrub" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Photo Scrub</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">See and strip hidden photo data, and blur faces.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/statement-lens" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Statement Lens</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">See where the money went without uploading your statement.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/receipt-split" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>Receipt Split</strong><span class="tag tag-new">New</span></span>
+            <span class="project-desc">Snap the bill, tap who had what, send everyone their share.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="group" id="devices" aria-labelledby="devices-title">
+        <div class="group-head">
+          <h3 id="devices-title">Extensions &amp; devices</h3>
+          <p>Small upgrades for the browser and the TV.</p>
+        </div>
+        <ul class="project-grid">
+          <li><a class="project" href="https://github.com/dcr6174/prism" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>PRISM</strong><span class="tag tag-extension">Extension</span></span>
+            <span class="project-desc">160 small browser tools in one local-first Chrome extension.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/PacePilot" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>PacePilot</strong><span class="tag tag-extension">Extension</span></span>
+            <span class="project-desc">Video speed, A–B loops and frame stepping for any site.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+          <li><a class="project" href="https://github.com/dcr6174/tv-refresh" target="_blank" rel="noopener noreferrer">
+            <span class="project-top"><strong>TV Refresh</strong><span class="tag tag-android">Android</span></span>
+            <span class="project-desc">A calm, remote-friendly Android TV home screen.</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a></li>
+        </ul>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <span>Learning, experimenting, evolving.</span>
+      <span>Built with curiosity</span>
+    </footer>
   </main>
-  <section class="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">Things I've built</h2>
-    <ul class="project-grid">
-        <li><a href="https://pdf-studio.in" target="_blank" rel="noopener noreferrer"><strong>PDF Studio</strong><span>Private PDF toolkit that runs in the browser: merge, split, compress, sign and more.</span><br><em>Live</em></a></li>
-        <li><a href="https://dcr6174.github.io/solar-atlas/" target="_blank" rel="noopener noreferrer"><strong>Solar Atlas</strong><span>Interactive 3D solar system with a time explorer from AD 1000 to 3000.</span><br><em>Live</em></a></li>
-        <li><a href="https://dcr6174.github.io/clearcut/" target="_blank" rel="noopener noreferrer"><strong>Clearcut</strong><span>AI background remover that runs on your device. No uploads.</span><br><em>Live</em></a></li>
-        <li><a href="https://dcr6174.github.io/cuttings/" target="_blank" rel="noopener noreferrer"><strong>Cuttings</strong><span>Saved searches that catch up on their own, with visible matching rules.</span><br><em>Live</em></a></li>
-        <li><a href="https://github.com/dcr6174/rag-qa-engine" target="_blank" rel="noopener noreferrer"><strong>RAG QA Engine</strong><span>Local, evaluation-first RAG with hybrid retrieval, citations and abstention.</span><br><em>Python</em></a></li>
-        <li><a href="https://github.com/dcr6174/cv-rag-tailor" target="_blank" rel="noopener noreferrer"><strong>CV RAG Tailor</strong><span>Tailors a CV to a job description using only evidence from the original.</span><br><em>Python</em></a></li>
-        <li><a href="https://github.com/dcr6174/prism" target="_blank" rel="noopener noreferrer"><strong>PRISM</strong><span>160 small browser tools in one local-first Chrome extension.</span><br><em>Extension</em></a></li>
-        <li><a href="https://github.com/dcr6174/PacePilot" target="_blank" rel="noopener noreferrer"><strong>PacePilot</strong><span>Video speed, A–B loops, Smart Silence and frame stepping for any site.</span><br><em>Extension</em></a></li>
-        <li><a href="https://github.com/dcr6174/tv-refresh" target="_blank" rel="noopener noreferrer"><strong>TV Refresh</strong><span>A calm, remote-friendly Android TV home screen and cleanup guides.</span><br><em>Android</em></a></li>
-    </ul>
-  </section>
-  <p class="page-note">Built with curiosity <span>✦</span></p>
 </body>
 </html>
